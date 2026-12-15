@@ -1,157 +1,229 @@
 {
 	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
 	"name": "amber",
+	"scopeName": "source.amber",
 	"patterns": [
-		{
-			"include": "#keywords"
-		},
-		{
-			"include": "#strings"
-		},
-		{
-			"include": "#commands"
-		},
-		{
-			"include": "#chars"
-		},
-		{
-			"include": "#commentLine"
-		}
+		{ "include": "#shebang" },
+		{ "include": "#comments" },
+		{ "include": "#attributes" },
+		{ "include": "#strings" },
+		{ "include": "#commands" },
+		{ "include": "#function-definition" },
+		{ "include": "#keywords" },
+		{ "include": "#builtins" },
+		{ "include": "#constants" },
+		{ "include": "#types" },
+		{ "include": "#numbers" },
+		{ "include": "#function-call" },
+		{ "include": "#operators" },
+		{ "include": "#punctuation" },
+		{ "include": "#variables" }
 	],
 	"repository": {
+		"shebang": {
+			"match": "\\A#!.*$",
+			"name": "comment.line.shebang.amber"
+		},
+		"comments": {
+			"patterns": [
+				{
+					"match": "///.*$",
+					"name": "comment.line.documentation.amber"
+				},
+				{
+					"match": "//.*$",
+					"name": "comment.line.double-slash.amber"
+				}
+			]
+		},
+		"attributes": {
+			"match": "(#\\[)([A-Za-z_][A-Za-z0-9_]*)(\\])",
+			"name": "meta.attribute.amber",
+			"captures": {
+				"1": { "name": "punctuation.definition.attribute.begin.amber" },
+				"2": { "name": "entity.other.attribute-name.amber" },
+				"3": { "name": "punctuation.definition.attribute.end.amber" }
+			}
+		},
+		"function-definition": {
+			"match": "\\b(fun)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+			"captures": {
+				"1": { "name": "storage.type.function.amber" },
+				"2": { "name": "entity.name.function.amber" }
+			}
+		},
 		"keywords": {
 			"patterns": [
-			{
-				"match": "^#!.*$",
-				"name": "comment.line.shebang.amber"
-			},
-			{
-				"match": "(fun)\\s+(\\w[^\\(]+)",
-
-				"captures": {
-					"1" : {
-						"name" : "keyword.control.amber"
-					},
-					"2" : {
-						"name" : "entity.name.function"
+				{
+					"match": "\\b(if|else|then|for|in|while|loop|break|continue|return|fail)\\b",
+					"name": "keyword.control.amber"
+				},
+				{
+					"match": "\\b(import)\\s+(\\*)",
+					"captures": {
+						"1": { "name": "keyword.control.import.amber" },
+						"2": { "name": "constant.language.import-all.amber" }
 					}
+				},
+				{
+					"match": "\\b(import|from)\\b",
+					"name": "keyword.control.import.amber"
+				},
+				{
+					"match": "\\b(failed|succeeded|exited)\\b",
+					"name": "keyword.control.exception.amber"
+				},
+				{
+					"match": "\\b(main|test)\\b",
+					"name": "keyword.other.amber"
+				},
+				{
+					"match": "\\b(let|const)\\b",
+					"name": "storage.type.amber"
+				},
+				{
+					"match": "\\b(pub|ref)\\b",
+					"name": "storage.modifier.amber"
+				},
+				{
+					"match": "\\b(silent|suppress|trust|unsafe|sudo)\\b",
+					"name": "storage.modifier.command.amber"
+				},
+				{
+					"match": "\\b(and|or|not|is|as)\\b",
+					"name": "keyword.operator.word.amber"
 				}
-			},
-			{
-				"name": "keyword.control.amber",
-				"match": "\\b(if|loop|for|ref|return|fun|else|then|break|continue|and|or|not|let|const|import|from|pub|main|echo|cd|exit|mv|as|in|fail|failed|succeeded|exited|status|silent|nameof|len|lines|is|unsafe|trust|sudo|while|await|clear|disown|lock|pid|pwd|sleep|suppress|test|touch|cp)\\b"
-			},
-			{
-				"match": "^#\\[.*\\]$",
-				"name": "comment.compiler.amber"
-			},
-			{
-				"match": "\\b(true|false|null)\\b(?![?!])",
-				"name": "constant.language.boolean.amber"
-			},
-			{
-				"match": "\\b(Text|Num|Int|Bool|Null)(\\|(Text|Num|Int|Bool|Null))*\\b",
-				"name": "support.type.amber"
-			},
-			{
-				"match": "\\[\\s*(Text|Num|Int|Bool|Null)(\\|(Text|Num|Int|Bool|Null))*\\s*\\]",
-				"name": "support.type.amber"
-			},
-			{
-				"match": "[A-Z][a-z0-9_]+",
-				"name": "entity.name.class.amber"
-			},
-			{
-				"match": "[+-]?([0-9]*[.])?[0-9]+",
-				"name": "constant.language.float.amber"
-			},
-			{
-				"match": "\\b\\w+\\s*(?=\\([\\S\\s]*?\\)?)",
-				"name": "entity.name.function"
-			},
-			{
-				"name" : "keyword.operator.amber",
-				"match" : "(\\+|\\-|\\^|\\*|\\=|\\||\\%|!|>|<|<=|>=|[.]{2}|\\.\\.=|\\?)"
-			},
-			{
-				"name" : "comment.block",
-				"match": "(\\/\\*[\\w\\'\\s\\r\\n\\*]*\\*\\/)"
-			},
-			{
-				"name" : "variable.name",
-				"match" : "\\b\\w+\\b"
+			]
+		},
+		"builtins": {
+			"match": "\\b(await|cd|clear|cp|disown|echo|exit|lock|mv|rm|sleep|touch|len|lines|ls|nameof|pid|pwd|shellname|shellversion|status)\\b",
+			"name": "support.function.builtin.amber"
+		},
+		"constants": {
+			"patterns": [
+				{
+					"match": "\\b(true|false)\\b",
+					"name": "constant.language.boolean.amber"
+				},
+				{
+					"match": "\\bnull\\b",
+					"name": "constant.language.null.amber"
+				}
+			]
+		},
+		"types": {
+			"match": "\\b(Text|Num|Int|Bool|Null)\\b",
+			"name": "support.type.primitive.amber"
+		},
+		"numbers": {
+			"patterns": [
+				{
+					"match": "(?:(?:(?<![\\w.])|(?<=\\.\\.))\\d+\\.\\d+|(?<![\\w.])\\.\\d+)\\b",
+					"name": "constant.numeric.float.amber"
+				},
+				{
+					"match": "(?:(?<![\\w.])|(?<=\\.\\.))\\d+\\b",
+					"name": "constant.numeric.integer.amber"
+				}
+			]
+		},
+		"function-call": {
+			"match": "\\b([A-Za-z_][A-Za-z0-9_]*)(?=[ \\t]*\\()",
+			"captures": {
+				"1": { "name": "entity.name.function.call.amber" }
 			}
-			]
 		},
-		"string-insides" : {
+		"operators": {
 			"patterns": [
 				{
-					"name": "constant.character.escape.amber",
-					"match": "\\\\."
+					"match": "\\.\\.=?",
+					"name": "keyword.operator.range.amber"
 				},
 				{
-					"name": "keyword.control",
-					"begin" : "\\{",
-					"end" : "\\}",
-					"patterns": [
-						{
-							"include" : "$self"
-						}
-					]
+					"match": "==|!=|<=|>=|<|>",
+					"name": "keyword.operator.comparison.amber"
+				},
+				{
+					"match": "\\+=|-=|\\*=|/=|%=|=",
+					"name": "keyword.operator.assignment.amber"
+				},
+				{
+					"match": "[-+*/%]",
+					"name": "keyword.operator.arithmetic.amber"
+				},
+				{
+					"match": "\\|",
+					"name": "keyword.operator.type.union.amber"
+				},
+				{
+					"match": "\\?",
+					"name": "keyword.operator.propagation.amber"
 				}
 			]
 		},
-		"command-insides" : {
+		"punctuation": {
 			"patterns": [
-				{
-					"name": "constant.character.escape.amber",
-					"match": "\\\\."
-				},
-				{
-					"name": "constant.language",
-					"match": "-{1,2}[A-Za-z0-9-_]+"
-				},
-				{
-					"name": "nothing",
-					"match": "[A-Za-z0-9-_]+"
-				},
-				{
-					"name": "keyword.control",
-					"begin" : "\\{",
-					"end" : "\\}",
-					"patterns": [
-						{
-							"include" : "$self"
-						}
-					]
-				}
+				{ "match": ",", "name": "punctuation.separator.comma.amber" },
+				{ "match": ";", "name": "punctuation.terminator.statement.amber" },
+				{ "match": ":", "name": "punctuation.separator.colon.amber" }
+			]
+		},
+		"variables": {
+			"match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+			"name": "variable.other.amber"
+		},
+		"escapes": {
+			"match": "\\\\.",
+			"name": "constant.character.escape.amber"
+		},
+		"interpolation": {
+			"begin": "\\{",
+			"end": "\\}",
+			"name": "meta.interpolation.amber",
+			"beginCaptures": {
+				"0": { "name": "punctuation.section.interpolation.begin.amber" }
+			},
+			"endCaptures": {
+				"0": { "name": "punctuation.section.interpolation.end.amber" }
+			},
+			"contentName": "meta.embedded.expression.amber",
+			"patterns": [
+				{ "include": "$self" }
 			]
 		},
 		"strings": {
 			"name": "string.quoted.double.amber",
 			"begin": "\"",
 			"end": "\"",
+			"beginCaptures": {
+				"0": { "name": "punctuation.definition.string.begin.amber" }
+			},
+			"endCaptures": {
+				"0": { "name": "punctuation.definition.string.end.amber" }
+			},
 			"patterns": [
-				{
-					"include": "#string-insides"
-				}
+				{ "include": "#escapes" },
+				{ "include": "#interpolation" }
 			]
 		},
 		"commands": {
-			"name": "string",
+			"name": "string.interpolated.command.amber",
 			"begin": "\\$",
 			"end": "\\$",
+			"beginCaptures": {
+				"0": { "name": "punctuation.definition.command.begin.amber" }
+			},
+			"endCaptures": {
+				"0": { "name": "punctuation.definition.command.end.amber" }
+			},
 			"patterns": [
+				{ "include": "#escapes" },
+				{ "include": "#interpolation" },
 				{
-					"include": "#command-insides"
+					"match": "(?<![\\w-])--?[A-Za-z0-9][A-Za-z0-9_-]*",
+					"name": "variable.parameter.option.amber"
 				}
 			]
-		},
-		"commentLine" : {
-			"name":"comment.line",
-			"begin" : "//",
-			"end" : "$"
 		}
-	},
-	"scopeName": "source.amber"
+	}
 }
