@@ -72,7 +72,7 @@
     "Main": {
         "prefix": "main",
         "body": [
-            "main (${1:args}) {",
+            "main(${1:args}) {",
             "\t$0",
             "}"
         ],
@@ -84,5 +84,57 @@
             "import { ${1:names} } from \"${2:path}\""
         ],
         "description": "Import Statement"
+    },
+    "Import All": {
+        "prefix": "importall",
+        "body": [
+            "import * from \"${1:path}\""
+        ],
+        "description": "Import Everything From a Module"
+    },
+    "Test": {
+        "prefix": "test",
+        "body": [
+            "test \"${1:name}\" {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Test Block"
+    },
+    "Failed": {
+        "prefix": "failed",
+        "body": [
+            "failed(${1:code}) {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Failure Handler"
+    },
+    "Succeeded": {
+        "prefix": "succeeded",
+        "body": [
+            "succeeded {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Success Handler"
+    },
+    "Exited": {
+        "prefix": "exited",
+        "body": [
+            "exited(${1:code}) {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Exit Handler (runs on success and failure)"
+    },
+    "Trust Block": {
+        "prefix": "trust",
+        "body": [
+            "trust {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Run Commands Without Handling Failures"
     }
 }
