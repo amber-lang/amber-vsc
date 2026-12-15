@@ -118,17 +118,17 @@
 		"numbers": {
 			"patterns": [
 				{
-					"match": "(?<![\\w.])(?:\\d+\\.\\d+|\\.\\d+)\\b",
+					"match": "(?:(?:(?<![\\w.])|(?<=\\.\\.))\\d+\\.\\d+|(?<![\\w.])\\.\\d+)\\b",
 					"name": "constant.numeric.float.amber"
 				},
 				{
-					"match": "(?<![\\w.])\\d+\\b",
+					"match": "(?:(?<![\\w.])|(?<=\\.\\.))\\d+\\b",
 					"name": "constant.numeric.integer.amber"
 				}
 			]
 		},
 		"function-call": {
-			"match": "\\b([A-Za-z_][A-Za-z0-9_]*)(?=\\()",
+			"match": "\\b([A-Za-z_][A-Za-z0-9_]*)(?=[ \\t]*\\()",
 			"captures": {
 				"1": { "name": "entity.name.function.call.amber" }
 			}

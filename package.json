@@ -39,7 +39,10 @@
 			{
 				"language": "amber",
 				"scopeName": "source.amber",
-				"path": "./syntaxes/amber.tmLanguage.json"
+				"path": "./syntaxes/amber.tmLanguage.json",
+				"tokenTypes": {
+					"punctuation.section.interpolation": "other"
+				}
 			}
 		],
 		"snippets": [
